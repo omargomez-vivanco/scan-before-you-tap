@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan Before You Tap</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="jsQR.js"></script>
+<script defer src="tldts.js"></script>
+<script defer src="app.js"></script>
+<script defer src="galaxy.js"></script>
+</head>
+<body>
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<header><span class="mark" aria-hidden="true">⌗</span> Scan Before You Tap</header>
+<main>
+<div class="hero">
+  <div class="hero-copy">
+    <h1>See where that QR leads<span>.</span></h1>
+    <p class="intro">Scan a QR code to preview its destination before opening it.</p>
+  </div>
+  <img class="hero-image" src="scanner-hero.png" alt="" hidden onload="this.hidden = false">
+</div>
+<div class="layout">
+  <section class="panel" aria-labelledby="scanner">
+    <h2 id="scanner">QR scanner</h2>
+    <div class="preview">
+      <video id="video" muted playsinline hidden></video>
+      <div class="target" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <span id="idle">Position a QR code inside the frame</span>
+    </div>
+    <div class="actions">
+      <button id="camera" type="button">Open camera</button>
+      <button id="upload" class="secondary" type="button">Scan a photo</button>
+      <input id="photo" type="file" accept="image/*" hidden>
+    </div>
+    <p id="status" role="status">Camera frames and photos are processed on this device.</p>
+    <form id="paste">
+      <label for="url">Or paste a URL</label>
+      <div class="actions"><input id="url" type="text" inputmode="url" maxlength="4096" required placeholder="https://example.com" autocomplete="off" spellcheck="false"><button class="secondary">Check link</button></div>
+    </form>
+  </section>
+  <section class="panel result" aria-labelledby="result">
+    <h2 id="result">Destination preview</h2>
+    <div id="empty">
+      <p>Scan a QR code or paste a link to see where it points.</p>
+      <button id="demo" class="secondary" type="button">Try a demo</button>
+    </div>
+    <div id="details" hidden aria-live="polite" tabindex="-1">
+      <p id="demo-label" class="label" hidden>Demo</p>
+      <p id="domain-label" class="label"></p>
+      <p id="domain" dir="ltr"></p>
+      <p id="payload" dir="ltr"></p>
+      <p id="demo-explanation" hidden>Read the hostname from right to left. The destination domain is qr-check.example. Everything before it, including payments.example.com, is a subdomain of qr-check.example.</p>
+      <ul id="flags" hidden></ul>
+      <p id="no-flags" hidden>No obvious warning signs.</p>
+      <p id="note"></p>
+      <a id="visit" target="_blank" rel="noopener noreferrer" hidden>Open link in a new tab ↗</a>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>

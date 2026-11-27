@@ -1,0 +1,102 @@
+﻿:root {color-scheme:dark; font-family:system-ui,sans-serif; background:#050c1b; color:#f1f7fa; --accent:#38e8ff; --muted:#aec0cd; --line:#29404d}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; min-height:100vh}
+header {border-bottom:1px solid var(--line); padding:18px max(20px,calc((100% - 1050px)/2)); font-weight:700; white-space:nowrap}
+.mark {color:var(--accent); margin-right:6px}
+main {width:min(1050px,calc(100% - 40px)); margin:36px auto}
+h1 {font-size:clamp(1.75rem,4vw,3rem); line-height:1.1; letter-spacing:-.045em; margin:0}
+h1 span, #domain, #visit {color:var(--accent)}
+p {line-height:1.5}
+.intro, #status, #empty, #note {color:var(--muted)}
+.intro {margin:16px 0 24px}
+.hero:has(.hero-image:not([hidden])) {
+  display:grid;
+  grid-template-columns:fit-content(30rem) minmax(0, 218px);
+  align-items:center;
+  gap:24px;
+  margin-bottom:24px;
+}
+.hero:has(.hero-image:not([hidden])) .intro {margin-bottom:0}
+.hero-image {
+  display:block;
+  width:100%;
+  aspect-ratio:87 / 100;
+  object-fit:cover;
+  object-position:right center;
+  mask-image:linear-gradient(to right, transparent, #000 4%, #000 86%, transparent),
+             linear-gradient(to bottom, transparent, #000 3%, #000 92%, transparent);
+  mask-composite:intersect;
+}
+@media (max-width:700px) {
+  .hero:has(.hero-image:not([hidden])) {grid-template-columns:minmax(0, 1fr); gap:8px; margin-bottom:16px}
+  .hero-image {width:97px; justify-self:center}
+}
+.layout {display:grid; grid-template-columns:1.18fr 1fr; gap:16px}
+.panel {min-width:0; background:#101c24; border:1px solid var(--line); border-radius:20px; padding:22px}
+h2 {font-size:1.15rem; margin:0 0 16px}
+.preview {position:relative; display:grid; place-items:center; aspect-ratio:16/9; overflow:hidden; background:#070c10; border-radius:12px}
+.preview video {position:absolute; z-index:0; width:100%; height:100%; object-fit:contain}
+.target {position:absolute; z-index:1; width:38%; aspect-ratio:1; pointer-events:none; overflow:hidden}
+.target.detected {background:#38e8ff20; box-shadow:0 0 0 2px var(--accent), 0 0 18px #38e8ff60}
+.target.scanning::before {
+  content:""; position:absolute; inset:38% 0 auto; height:24%;
+  background:linear-gradient(transparent, #38e8ff40);
+  border-bottom:2px solid #8af4ff;
+  box-shadow:0 3px 8px #06252b80;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .target.scanning::before {animation:scan-sweep 2.4s linear infinite}
+  @keyframes scan-sweep {from {top:-24%} to {top:100%}}
+}
+.target i {position:absolute; width:22%; height:22%; border:2px solid var(--accent)}
+.target i:nth-child(1) {top:0;left:0;border-right:0;border-bottom:0}
+.target i:nth-child(2) {top:0;right:0;border-left:0;border-bottom:0}
+.target i:nth-child(3) {bottom:0;left:0;border-right:0;border-top:0}
+.target i:nth-child(4) {bottom:0;right:0;border-left:0;border-top:0}
+#idle {position:absolute; z-index:2; bottom:6%; text-align:center; color:var(--muted); font-size:.8rem}
+.actions {display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+button, input {font:inherit; min-height:44px; border-radius:9px; padding:8px 12px}
+button {background:var(--accent); color:#071820; border:1px solid transparent; font-weight:700; cursor:pointer}
+.secondary,input {background:#14242e; color:inherit; border:1px solid var(--line)}
+input {flex:1; min-width:120px}
+:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+#status,.label,#note {font-size:.875rem}
+#paste {border-top:1px solid var(--line); padding-top:14px}
+#domain {font-size:clamp(1.4rem,4vw,2.3rem); font-weight:750; margin:0}
+#demo-label {color:var(--accent); font-weight:700}
+#payload,#domain {overflow-wrap:anywhere; unicode-bidi:isolate}
+#payload {color:var(--muted); white-space:pre-wrap}
+#flags {padding-left:20px; color:#ffe0a3; line-height:1.5}
+#flags li+li {margin-top:8px}
+#visit {display:inline-block; padding:10px 0}
+@media (max-width:700px) {
+  main {width:calc(100% - 28px); margin-top:22px}
+  .layout {grid-template-columns:minmax(0, 1fr)}
+  .panel {padding:14px}
+  .preview {max-height:168px}
+  button, input {min-height:48px}
+  .actions > button {flex:1 1 auto}
+  #paste .actions {display:grid; grid-template-columns:minmax(0, 1fr) auto}
+  #url {width:100%; min-width:0}
+  #demo {width:100%}
+  #visit {min-height:48px}
+  #galaxy {opacity:.7}
+}
+
+#galaxy {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 0% 70%, #17478566, transparent 36%),
+    radial-gradient(ellipse at 100% 61%, #15538359, transparent 38%),
+    radial-gradient(ellipse at 50% 110%, #123d7160, transparent 53%),
+    #050c1b;
+  mask-image: linear-gradient(to bottom, #0001 0, #0002 116px, #000 220px);
+}
+header, main { position: relative; }
+.panel { box-shadow: 0 18px 38px #0006, inset 0 1px #e2f6ff16; }
+.preview { box-shadow: inset 0 3px 16px #000c; }
